@@ -9,10 +9,6 @@ The au2mator Self-Service Portal offers a user-friendly interface for initiating
 
 Add an Active Directory User to a Group with au2mator Self-Service Portal
 
-
-# Demo
-![Demo](/Demo/AD-AddUsertoGroup_FULL.gif)
-
 # Getting Started
 
 1.	<a href="https://click.au2mator.com/au2matorInstall/?utm_source=github&utm_medium=social&utm_campaign=AD_AddUserToGroup&utm_content=Readme" target="_blank">Install and Download au2mator Self-Service Portal</a>
@@ -24,8 +20,6 @@ Add an Active Directory User to a Group with au2mator Self-Service Portal
 4. See all other Active Directory Solutions in our <a href="https://au2mator.com/Active-Directory/?utm_source=github&utm_medium=social&utm_campaign=AD_AddUserToGroup&utm_content=Readme">Showcase Gallery</a>
 
 5. See our <a href="https://au2mator.com/blog/?utm_source=github&utm_medium=social&utm_campaign=AD_AddUserToGroup&utm_content=Readme">Blog</a> for more Details
-
-
 
 # Contribute
 
