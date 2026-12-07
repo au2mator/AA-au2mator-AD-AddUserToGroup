@@ -55,6 +55,7 @@
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, multi language end user texts, log levels)
 #       Authentication "Other" = Azure Automation assets (Variables / Credentials) like in v 1.x
+# v 2.1 Bugfixes: Add-ADGroupMember with -ErrorAction Stop, DisplayName of User/Group loaded for the mail text
 #
 # Init Release: 03.02.2020
 # Last Update: 07.12.2026
@@ -1086,14 +1087,15 @@ if (Get-ADGroupMember -Identity $c_Group | Where-Object -Property DistinguishedN
 
     Write-au2matorLog -Type INFO -Text "User is already in Group"
 
-    $Placeholders = @{ User = $c_User; Group = $c_Group; UserDisplayName = (Get-ADUser -identity $c_User).DisplayName; GroupDisplayName = (Get-ADGroup -Identity $c_Group).DisplayName }
+    # Fix v2.1: load DisplayName explicitly (not a default property, name was empty in the mail)
+    $Placeholders = @{ User = $c_User; Group = $c_Group; UserDisplayName = (Get-ADUser -identity $c_User -Properties DisplayName).DisplayName; GroupDisplayName = (Get-ADGroup -Identity $c_Group -Properties DisplayName).DisplayName }
     $a2m_au2matorReturn = Get-EndUserText -Language $TargetUser_Language -Key "AlreadyMember" -Type au2matorReturn -Placeholders $Placeholders
     $a2m_AdditionalHTML = Get-EndUserText -Language $TargetUser_Language -Key "AlreadyMember" -Type AdditionalHTML -Placeholders $Placeholders
     $a2m_Status = "COMPLETED"
 }
 else {
     try {
-        Add-ADGroupMember -Identity $c_Group -Members $c_User
+        Add-ADGroupMember -Identity $c_Group -Members $c_User -ErrorAction Stop # Fix v2.1: -ErrorAction Stop so errors reach the catch block
         Write-au2matorLog -Type INFO -Text "User added in Group"
     }
     catch {
@@ -1105,7 +1107,8 @@ else {
 
 
     if ($ErrorCount -eq 0) {
-        $Placeholders = @{ User = $c_User; Group = $c_Group; UserDisplayName = (Get-ADUser -identity $c_User).DisplayName; GroupDisplayName = (Get-ADGroup -Identity $c_Group).DisplayName }
+        # Fix v2.1: load DisplayName explicitly (not a default property, name was empty in the mail)
+        $Placeholders = @{ User = $c_User; Group = $c_Group; UserDisplayName = (Get-ADUser -identity $c_User -Properties DisplayName).DisplayName; GroupDisplayName = (Get-ADGroup -Identity $c_Group -Properties DisplayName).DisplayName }
         $a2m_au2matorReturn = Get-EndUserText -Language $TargetUser_Language -Key "Added" -Type au2matorReturn -Placeholders $Placeholders
         $a2m_AdditionalHTML = Get-EndUserText -Language $TargetUser_Language -Key "Added" -Type AdditionalHTML -Placeholders $Placeholders
         $a2m_Status = "COMPLETED"
